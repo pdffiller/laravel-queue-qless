@@ -63,8 +63,11 @@ class QlessJobTest extends TestCase
             ->willReturn(new JobData(['key' => 'value']));
 
         $jobMock->method('__get')
-            ->with('failed')
-            ->willReturn(true);
+            ->willReturnCallback(static function (string $name): bool {
+                self::assertSame('failed', $name);
+
+                return true;
+            });
 
         $container = $this->getContainer();
         $container->method('make')
@@ -85,11 +88,19 @@ class QlessJobTest extends TestCase
             ->willReturn(new JobData(['key' => 'value']));
 
         $jobMock->method('__get')
-            ->with('failed')
-            ->willReturn(true);
+            ->willReturnCallback(static function (string $name): bool {
+                self::assertSame('failed', $name);
+
+                return true;
+            });
 
         $container = $this->getContainer();
-        $container->method('make')->with(JobStub::class)->willReturn(new JobStub());
+        $container->method('make')
+            ->willReturnCallback(static function (string $abstract): JobStub {
+                self::assertSame(JobStub::class, $abstract);
+
+                return new JobStub();
+            });
 
         $payload = json_encode(['job' => JobStub::class . '@failed', 'data' => []]);
 
@@ -106,8 +117,11 @@ class QlessJobTest extends TestCase
             ->willReturn(new JobData(['key' => 'value']));
 
         $jobMock->method('__get')
-            ->with('failed')
-            ->willReturn(true);
+            ->willReturnCallback(static function (string $name): bool {
+                self::assertSame('failed', $name);
+
+                return true;
+            });
 
         $container = $this->getContainer();
         $container->expects(self::never())->method('make')->with(JobWithOutFailedStub::class)
@@ -282,5 +296,4 @@ class QlessJobTest extends TestCase
     {
         return $this->createMock(BaseJob::class);
     }
-
 }
