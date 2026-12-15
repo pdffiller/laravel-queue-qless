@@ -9,6 +9,8 @@ You can install this package via composer using this command:
 composer require pdffiller/laravel-queue-qless
 ```
 
+Version 2 needs PHP 8.5, Laravel 13 and qless-php 5. For older PHP, Laravel or qless-php versions, use version 1.
+
 The package will automatically register itself using Laravel auto-discovery.
 
 Setup connection in `config/queue.php`
